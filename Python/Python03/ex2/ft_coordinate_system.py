@@ -1,44 +1,61 @@
 #!/usr/bin/env python3
 
-import sys
 import math
 
 
 def get_player_pos() -> tuple[float, float, float]:
+    """Ask for coordinates until they are valid and return them."""
     while True:
-        usr_coord = input("Enter new coordinates as floats in format 'x,y,z': ")
-        coord = usr_coord.split(',')
-        if len(coord) != 3:
+        text = input("Enter new coordinates as floats in format 'x,y,z': ")
+        try:
+            x_text, y_text, z_text = text.split(",")
+        except ValueError:
             print("Invalid syntax")
             continue
+        current = ""
         try:
-            x = float(coord[0].strip())
-            y = float(coord[1].strip())
-            z = float(coord[2].strip())
-            return(x, y, z)
-        except ValueError:
-            for c in coord:
-                try:
-                    float(c.strip())
-                except ValueError as e:
-                    print(f"Error on parameter {c.strip()}: {e}")
-                    break
+            current = x_text.strip()
+            x = float(current)
+            current = y_text.strip()
+            y = float(current)
+            current = z_text.strip()
+            z = float(current)
+            return (x, y, z)
+        except ValueError as error:
+            print(f"Error on parameter '{current}': {error}")
+
+
+def get_distance(
+    first: tuple[float, float, float],
+    second: tuple[float, float, float],
+) -> float:
+    """Return the distance between two 3D points."""
+    x1, y1, z1 = first
+    x2, y2, z2 = second
+    return math.sqrt((x2 - x1)**2 + (y2 - y1)**2 + (z2 - z1)**2)
+
 
 def ft_coordinate_system() -> None:
+    """Get two positions and print the distances."""
     print("=== Game Coordinate System ===")
     print("")
     print("Get a first set of coordinates")
-    data = get_player_pos()
-    print(f"Got a first tuple: {data}")
-    print(f"It includes: X={data[0]}, Y={data[1]}, Z={data[2]}")
-    dist_center = math.sqrt(data[0]**2 + data[1]**2 + data[2]**2)
-    print(f"distance to center: {dist_center:.4f}")
+    first = get_player_pos()
+    print(f"Got a first tuple: {first}")
+    print(f"It includes: X={first[0]}, Y={first[1]}, Z={first[2]}")
+    center = (0.0, 0.0, 0.0)
+    print(f"Distance to center: {round(get_distance(center, first), 4)}")
     print("")
     print("Get a second set of coordinates")
-    data2 = get_player_pos()
-    dist_between = math.sqrt((data2[0] - data[0])**2 + 
-                             (data2[1] - data[1])**2 + (data2[2] - data[2])**2)
-    print(f"Distance between the 2 sets of coordinates: {dist_between:.4f}")
+    second = get_player_pos()
+    distance = round(get_distance(first, second), 4)
+    print(f"Distance between the 2 sets of coordinates: {distance}")
+
 
 if __name__ == "__main__":
-    ft_coordinate_system()
+    try:
+        ft_coordinate_system()
+    except (EOFError, KeyboardInterrupt):
+        print("\nInput closed, bye!")
+    except OverflowError:
+        print("Error: coordinates are too big")

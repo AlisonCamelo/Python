@@ -4,19 +4,16 @@ import sys
 
 
 def ft_score_analytics() -> None:
+    """Read scores from the command line and print some statistics."""
     print("=== Player Score Analytics ===")
-    if len(sys.argv) < 2:
-        print("No scores provided." 
-              "Usage: python3 ft_score_analytics.py <score1> <score2> ...")
-        return
     scores: list[int] = []
     for score in sys.argv[1:]:
         try:
             scores.append(int(score))
         except ValueError:
-            print(f"Invalid parameter: {score}")
-    if not scores:
-        print("No scores provided." 
+            print(f"Invalid parameter: '{score}'")
+    if len(scores) == 0:
+        print("No scores provided. "
               "Usage: python3 ft_score_analytics.py <score1> <score2> ...")
         return
     print(f"Scores processed: {scores}")
@@ -30,4 +27,3 @@ def ft_score_analytics() -> None:
 
 if __name__ == "__main__":
     ft_score_analytics()
-

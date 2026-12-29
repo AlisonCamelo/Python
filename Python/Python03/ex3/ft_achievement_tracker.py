@@ -2,63 +2,63 @@
 
 import random
 
+ACHIEVEMENTS: list[str] = [
+    "Crafting Genius",
+    "Strategist",
+    "World Savior",
+    "Speed Runner",
+    "Survivor",
+    "Master Explorer",
+    "Treasure Hunter",
+    "Unstoppable",
+    "First Steps",
+    "Collector Supreme",
+    "Untouchable",
+    "Sharp Mind",
+    "Boss Slayer",
+    "Hidden Path Finder",
+]
 
-def gen_achievement_set() -> set[str]:
-    logros = set([
-        'Crafting Genius',
-        'Strategist',
-        'World Savior',
-        'Speed Runner',
-        'Survivor',
-        'Master Explorer',
-        'Treasure Hunter',
-        'Unstoppable',
-        'First Steps',
-        'Collector Supreme',
-        'Untouchable',
-        'Sharp Mind',
-        'Boss Slayer',
-        'Untouchable',
-        'Hidden Path Finder'
-    ])
-    i = random.randrange(0, len(logros))
-    achvs = set(random.choices(list(logros), k=i))
-    return(achvs)
 
-def gen_player_achievements() -> None:
+def gen_player_achievements() -> set[str]:
+    """Return a random set of achievements for one player."""
+    amount = random.randint(5, 10)
+    return set(random.sample(ACHIEVEMENTS, amount))
+
+
+def ft_achievement_tracker() -> None:
+    """Generate four players and compare their achievements."""
     print("=== Achievement Tracker System ===")
     print("")
-    names = ["Alice", "Bob", "Charlie", "Dylan"]
-    achvs: list[tuple[str, set[str]]] = []
-    for name in names:
-        player_set = gen_achievement_set()
-        achvs.append((name, player_set))
-        print(f"Player {name}: {player_set}")
-    all_sets = []
-    for _, player_set in achvs:
-        all_sets.append(player_set)
-    all_distinct = set().union(*all_sets)
+    players: list[tuple[str, set[str]]] = []
+    for name in ["Alice", "Bob", "Charlie", "Dylan"]:
+        achievements = gen_player_achievements()
+        players.append((name, achievements))
+        print(f"Player {name}: {achievements}")
+
+    distinct: set[str] = set()
+    common: set[str] = set(ACHIEVEMENTS)
+    for name, achievements in players:
+        distinct = distinct.union(achievements)
+        common = common.intersection(achievements)
     print("")
-    print(f"All distinct achievements: {all_distinct}")
-    common_achievements = all_sets[0].intersection(*all_sets[1:])
-    print("")    
-    print(f"Common achievements: {common_achievements}")
+    print(f"All distinct achievements: {distinct}")
     print("")
-    for name, p_set in achvs:
-        other_sets = [other_set for other_name, other_set in achvs if other_name != name]
-        other_union = set().union(*other_sets)
-        only_player = p_set.difference(other_union)
-        print(f"Only {name} has: {only_player}")
-    logros_totales = set([
-        'Crafting Genius', 'Strategist', 'World Savior', 'Speed Runner', 
-        'Survivor', 'Master Explorer', 'Treasure Hunter', 'Unstoppable', 
-        'First Steps', 'Collector Supreme', 'Untouchable', 'Sharp Mind', 
-        'Boss Slayer', 'Hidden Path Finder'
-    ])
+    print(f"Common achievements: {common}")
+
     print("")
-    for name, p_set in achvs:
-        missing = logros_totales.difference(p_set)
+    for name, achievements in players:
+        others: set[str] = set()
+        for other_name, other_achievements in players:
+            if other_name != name:
+                others = others.union(other_achievements)
+        print(f"Only {name} has: {achievements.difference(others)}")
+
+    print("")
+    for name, achievements in players:
+        missing = set(ACHIEVEMENTS).difference(achievements)
         print(f"{name} is missing: {missing}")
 
+
 if __name__ == "__main__":
-    gen_player_achievements()
+    ft_achievement_tracker()

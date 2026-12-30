@@ -14,6 +14,7 @@ After learning C, these modules are my way into Python at 42: from the first `pr
 | [Python 04](Python04) | Files, standard streams and the `with` statement |
 | [Python 05](Python05) | Virtual environments, dependencies, `.env` files, packages and circular imports |
 | [Python 06](Python06) | Abstract classes, polymorphism, protocols, abstract factory and strategy patterns |
+| [Python 09](Python09) | Data validation with Pydantic: models, constraints and custom rules |
 
 ---
 
@@ -23,6 +24,14 @@ Python 3.10 or newer.
 ```bash
 python3 Python03/ex1/ft_score_analytics.py 1500 2300 1800
 cd Python06 && python3 tournament.py
+```
+
+Python 09 needs Pydantic, inside a virtual environment:
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install pydantic
+python3 Python09/ex1/alien_contact.py
 ```
 
 Some scripts fail **on purpose**, because the subject asks for it: `ft_alembic_1.py` shows a hidden function and `ft_kaboom_1.py` shows a circular import.

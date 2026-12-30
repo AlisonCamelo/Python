@@ -24,6 +24,7 @@ class AlienContact(BaseModel):
     message_received: Optional[str] = Field(default=None, max_length=500)
     is_verified: bool = Field(default=False)
 
+    # Runs after every field is valid: rules that combine several fields
     @model_validator(mode="after")
     def validate_contact_rules(self) -> "AlienContact":
         if not self.contact_id.startswith("AC"):
@@ -89,7 +90,7 @@ def main() -> None:
     except ValidationError as exc:
         errors = exc.errors()
         if errors:
-            print(errors[0]["msg"])
+            print(errors[0]["msg"].removeprefix("Value error, "))
 
 
 if __name__ == "__main__":

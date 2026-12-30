@@ -33,6 +33,7 @@ class SpaceMission(BaseModel):
     mission_status: str = Field(default="planned")
     budget_millions: float = Field(..., ge=1.0, le=10000.0)
 
+    # Runs after every field is valid: rules that combine several fields
     @model_validator(mode="after")
     def validate_mission_rules(self) -> "SpaceMission":
         if not self.mission_id.startswith("M"):
@@ -156,7 +157,7 @@ def main() -> None:
     except ValidationError as exc:
         errors = exc.errors()
         if errors:
-            print(errors[0]["msg"])
+            print(errors[0]["msg"].removeprefix("Value error, "))
 
 
 if __name__ == "__main__":
